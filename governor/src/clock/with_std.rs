@@ -4,7 +4,10 @@ use std::prelude::v1::*;
 
 use crate::nanos::Nanos;
 use std::ops::Add;
+#[cfg(not(all(target_family = "wasm", target_os = "unknown")))]
+use std::time::Instant;
 use std::time::{Duration, SystemTime};
+#[cfg(all(target_family = "wasm", target_os = "unknown"))]
 use web_time::Instant;
 
 /// The monotonic clock implemented by [`Instant`].
