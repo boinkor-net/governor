@@ -3,6 +3,7 @@ use super::{Clock, Reference};
 use std::prelude::v1::*;
 
 use crate::nanos::Nanos;
+use crate::clock::FakeRelativeClock;
 use std::ops::Add;
 use std::time::{Duration, SystemTime};
 use web_time::Instant;
@@ -93,6 +94,8 @@ pub trait ReasonablyRealtime: Clock {
 impl ReasonablyRealtime for MonotonicClock {}
 
 impl ReasonablyRealtime for SystemClock {}
+
+impl ReasonablyRealtime for FakeRelativeClock {}
 
 /// Some tests to ensure that the code above gets exercised. We don't
 /// rely on them in tests (being nastily tainted by realism), so we
