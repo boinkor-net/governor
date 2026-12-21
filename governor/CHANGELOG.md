@@ -4,6 +4,9 @@
 
 ## [Unreleased] - ReleaseDate
 
+- Updated the optional `rand` and `getrandom` dependencies and `hashbrown`;
+  the minimum supported Rust version is now 1.85.
+
 ## [[0.10.4](https://docs.rs/governor/0.10.4/governor/)] - 2025-12-16
 
 Another bug-fix release to repair the documentation build on 
